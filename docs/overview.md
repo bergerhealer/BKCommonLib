@@ -68,6 +68,7 @@ These are related API areas, not a strict dependency chain: plugins can use indi
 - To maintain the mapping between Bukkit entity types, version-specific NMS classes, and BKCommonLib entity wrappers, see the [CommonEntityType internals guide](internals/common-entity-type.md). Plugin-facing code should generally use Bukkit `EntityType`.
 - To measure elapsed server ticks, defer work to the next tick, coalesce delayed work, or build a read-mostly cache, see the [CommonUtil and LogicUtil guide](common-logic-utilities.md) and [examples](examples/common-logic-utilities.md).
 - To schedule a plugin-owned delayed or repeating task, see the [Task guide](tasks.md).
+- To add support for a Minecraft server version, follow the [server support maintainer guide](internals/adding-server-support.md).
 - To understand server initialization or a compatibility issue, trace [`CommonBootstrap`](../src/main/java/com/bergerkiller/bukkit/common/internal/CommonBootstrap.java), the relevant class under `common/server/`, and the corresponding template under `src/main/templates/`.
 - To diagnose template resolution, remapping, or generated-handle setup, see the maintainer [template and runtime resolution guide](internals/templates.md) and Mountiplex's [template syntax reference](https://github.com/bergerhealer/Mountiplex/blob/master/docs/template-syntax.md).
 

@@ -281,7 +281,11 @@ import net.minecraft.world.level.storage.TagValueInput;
         return (ValueOutput.TypedOutputList) #tagListOutputCtor(problemreporter, "", dynamicops, codec, nbttaglist);
     }
 
+  #if version >= 26.4
+    #require TagValueInput public static ValueInput createTagValueInput:create(net.minecraft.util.ProblemReporter problemreporter, net.minecraft.core.HolderGetter.Provider holderlookup_a, net.minecraft.nbt.CompoundTag nbttagcompound);
+  #else
     #require TagValueInput public static ValueInput createTagValueInput:create(net.minecraft.util.ProblemReporter problemreporter, net.minecraft.core.HolderLookup.Provider holderlookup_a, net.minecraft.nbt.CompoundTag nbttagcompound);
+  #endif
 
     #require TagValueInput public static ValueInput.TypedInputList createTagListValueInput(net.minecraft.util.ProblemReporter problemreporter, net.minecraft.core.HolderLookup.Provider holderlookup_a, com.mojang.serialization.Codec codec, net.minecraft.nbt.ListTag nbttaglist) {
         net.minecraft.world.level.storage.ValueInputContextHelper context = new net.minecraft.world.level.storage.ValueInputContextHelper(holderlookup_a, net.minecraft.nbt.NbtOps.INSTANCE);

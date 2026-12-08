@@ -13,6 +13,14 @@ repositories {
     mavenCentral()
     maven("https://hub.spigotmc.org/nexus/content/groups/public/")
 
+    // Mojang-specific versions of dependencies used by the Spigot test server
+    maven("https://libraries.minecraft.net/") {
+        content {
+            includeGroup("at.yawk.lz4")
+            includeGroup("net.java.dev.jna")
+        }
+    }
+
     // Repo for TeamBergerhealer plugins, modules and several of its (soft) dependencies. Also used for:
     // - Milkbowl Vault
     // - Comphenix ProtocolLib

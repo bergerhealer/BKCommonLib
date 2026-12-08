@@ -66,7 +66,7 @@ BlockData restored = BlockData.fromString(serialized);
 
 `serializeToString()` preserves the material and properties in a cross-version-compatible representation. `fromString(...)` returns `null` if it cannot deserialize the input; validate values read from configuration before using them.
 
-Other `BlockData` methods expose properties such as solidity, context-dependent opacity, and step/place/break sound keys. For playing those sound keys, see [Sound Effects](sound-effects.md).
+Other `BlockData` methods expose properties such as solidity, context-dependent opacity, and step/place/break sound keys. A sound key can be `null` when the block has no sound of that kind. For playing sound keys, see [Sound Effects](sound-effects.md).
 
 ## MaterialData API
 

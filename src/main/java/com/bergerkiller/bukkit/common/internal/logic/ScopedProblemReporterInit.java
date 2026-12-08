@@ -76,7 +76,9 @@ public class ScopedProblemReporterInit {
             }
 
             // We need these obfuscated method names to work properly
-            String isEmptyMethodName = Resolver.resolveMethodName(problemReporterBaseType, "isEmpty", new Class[0]);
+            boolean usesHasAnyProblems = CommonBootstrap.evaluateMCVersion(">=", "26.4");
+            String hasProblemsMethodName = Resolver.resolveMethodName(problemReporterBaseType,
+                    usesHasAnyProblems ? "hasAnyProblems" : "isEmpty", new Class[0]);
             String getTreeReportMethodName = Resolver.resolveMethodName(problemReporterBaseType, "getTreeReport", new Class[0]);
 
             // Implement AutoCloseable close() that logs getTreeReport() to the logger
@@ -84,9 +86,9 @@ public class ScopedProblemReporterInit {
                 MethodVisitor mv = cw.visitMethod(ACC_PUBLIC, "close", "()V", null, null);
                 mv.visitCode();
                 mv.visitVarInsn(ALOAD, 0);
-                mv.visitMethodInsn(INVOKEVIRTUAL, cw.getInternalName(), isEmptyMethodName, "()Z", false);
+                mv.visitMethodInsn(INVOKEVIRTUAL, cw.getInternalName(), hasProblemsMethodName, "()Z", false);
                 Label label0 = new Label();
-                mv.visitJumpInsn(IFNE, label0);
+                mv.visitJumpInsn(usesHasAnyProblems ? IFEQ : IFNE, label0);
                 mv.visitVarInsn(ALOAD, 0);
                 mv.visitFieldInsn(GETFIELD, cw.getInternalName(), "logger", "Ljava/util/logging/Logger;");
                 mv.visitTypeInsn(NEW, "java/lang/StringBuilder");

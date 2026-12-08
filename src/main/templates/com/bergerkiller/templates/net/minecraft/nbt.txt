@@ -732,7 +732,11 @@ class NbtIo {
 #if version >= 1.21.5
         #require TagParser private static final TagParser<Tag> NBT_OPS_PARSER;
         TagParser parser = #NBT_OPS_PARSER;
+  #if version >= 26.4
+        return (Tag) parser.parseFully(snbtContent);
+  #else
         return (Tag) parser.parseFully(new com.mojang.brigadier.StringReader(snbtContent));
+  #endif
 #elseif version >= 1.18
         TagParser parser = new TagParser(new com.mojang.brigadier.StringReader(snbtContent));
         return parser.readValue();

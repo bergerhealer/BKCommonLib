@@ -1929,6 +1929,11 @@ public class NMSPacketClasses {
     }
 
     public static class NMSClientboundAddEntityPacket extends NMSPacket {
+        @Override
+        public CommonPacket newInstance() {
+            return ClientboundAddEntityPacketHandle.createNew().toCommonPacket();
+        }
+
         public final FieldAccessor<Integer> entityId = ClientboundAddEntityPacketHandle.T.entityId.toFieldAccessor();
         public final FieldAccessor<UUID> UUID = ClientboundAddEntityPacketHandle.T.entityUUID.toFieldAccessor().ignoreInvalid(new java.util.UUID(0L, 0L));
         public final FieldAccessor<Double> posX = new SafeDirectField<Double>() {
@@ -2105,6 +2110,10 @@ public class NMSPacketClasses {
     }
 
     public static class NMSClientboundAddMobPacket extends NMSPacket {
+        @Override
+        public CommonPacket newInstance() {
+            return ClientboundAddMobPacketHandle.createNew().toCommonPacket();
+        }
 
         public final FieldAccessor<Integer> entityId = ClientboundAddMobPacketHandle.T.entityId.toFieldAccessor();
         public final FieldAccessor<UUID> entityUUID = ClientboundAddMobPacketHandle.T.entityUUID.toFieldAccessor().ignoreInvalid(new UUID(0L, 0L));

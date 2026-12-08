@@ -108,16 +108,21 @@ public class SoundEffectParser<C> implements ArgumentParser<C, ResourceKey<Sound
      */
     public static void registerBrigadier(CloudBrigadierManager<?, ?> brig) throws Exception {
         ClassResolver resolver = new ClassResolver();
-        resolver.setDeclaredClassName("net.minecraft.commands.synchronization.SuggestionProviders");
-        resolver.addImport("net.minecraft.commands.arguments.IdentifierArgument");
+        resolver.setDeclaredClassName("net.minecraft.commands.arguments.IdentifierArgument");
+        if (Common.evaluateMCVersion(">=", "26.4")) {
+            resolver.addImport("net.minecraft.commands.suggestions.SuggestAvailableSounds");
+        } else {
+            resolver.addImport("net.minecraft.commands.synchronization.SuggestionProviders");
+        }
+        resolver.addImport("com.mojang.brigadier.arguments.ArgumentType");
         resolver.addImport("com.mojang.brigadier.suggestion.SuggestionProvider");
         resolver.setAllVariables(Common.TEMPLATE_RESOLVER);
 
-        // Get a method that can produce a new IdentifierArgument instance
+        // Get a method that can produce the Brigadier identifier argument
         final FastMethod<Object> createIdentifierArgument;
         {
             MethodDeclaration createIdentifierArgumentMethod = new MethodDeclaration(resolver, SourceDeclaration.preprocess("" +
-                            "public static IdentifierArgument createIdentifierArgument() {\n" +
+                            "public static ArgumentType createIdentifierArgument() {\n" +
                             "#if version >= 1.18\n" +
                             "    return IdentifierArgument.id();\n" +
                             "#else\n" +
@@ -129,12 +134,14 @@ public class SoundEffectParser<C> implements ArgumentParser<C, ResourceKey<Sound
             createIdentifierArgument.forceInitialization();
         }
 
-        // Get the AVAILABLE_SOUNDS SuggestionProvider instance
+        // Get the vanilla sound SuggestionProvider
         final Object soundSuggestionProvider;
         {
             MethodDeclaration createSuggestionProviderMethod = new MethodDeclaration(resolver, SourceDeclaration.preprocess("" +
                             "public static SuggestionProvider getSoundSuggestions() {\n" +
-                            "#if version >= 1.17\n" +
+                            "#if version >= 26.4\n" +
+                            "    return SuggestAvailableSounds.suggestAvailableSounds();\n" +
+                            "#elseif version >= 1.17\n" +
                             "    return SuggestionProviders.AVAILABLE_SOUNDS;\n" +
                             "#else\n" +
                             "    return SuggestionProviders.c;\n" +

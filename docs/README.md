@@ -57,6 +57,7 @@ Architecture and usage documentation for BKCommonLib. Start with the [overview](
 
 ## Internals
 
+- [Adding Minecraft server support](internals/adding-server-support.md) — ordered maintainer workflow for a new server version, from test-server bootstrap to template and data migration tests.
 - [YAML implementation](internals/yaml.md) — internal YAML tree, live views, change propagation, and serialization for BKCommonLib maintainers.
 - [Templates and runtime resolution](internals/templates.md) — template source and generated handles, bootstrap ordering, Mojang/Spigot and hybrid-server remapping, inline generated logic, and the test-server fixture for BKCommonLib maintainers.
 - [ForcedChunk implementation](internals/forced-chunks.md) — ticket reference counting, server ticket integration, async load and callback flow, timeouts, unload behavior, and leak cleanup for maintainers.

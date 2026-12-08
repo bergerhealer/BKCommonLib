@@ -385,13 +385,18 @@ class EntityTypingHandler_1_14 extends EntityTypingHandler {
          * // Paper(Spigot) World configuration
          * #if fieldexists net.minecraft.world.level.Level private final io.papermc.paper.configuration.WorldConfiguration paperConfig;
          *     #require net.minecraft.world.level.Level private final io.papermc.paper.configuration.WorldConfiguration paperConfig;
-         *     #require io.papermc.paper.configuration.WorldConfiguration WorldConfiguration create_paper_wc:<init>(org.spigotmc.SpigotWorldConfig spigotWC, net.minecraft.resources.Identifier worldKey);
          *   #if version >= 1.21
          *     net.minecraft.resources.Identifier worldKey = net.minecraft.resources.Identifier.parse(dummyWorldName);
          *   #else
          *     net.minecraft.resources.Identifier worldKey = new net.minecraft.resources.Identifier(dummyWorldName);
          *   #endif
+         *   #if exists io.papermc.paper.configuration.WorldConfiguration io.papermc.paper.configuration.WorldConfiguration(net.minecraft.resources.Identifier worldKey);
+         *     #require io.papermc.paper.configuration.WorldConfiguration io.papermc.paper.configuration.WorldConfiguration create_paper_wc:<init>(net.minecraft.resources.Identifier worldKey);
+         *     io.papermc.paper.configuration.WorldConfiguration paperWorldConfig = #create_paper_wc(worldKey);
+         *   #else
+         *     #require io.papermc.paper.configuration.WorldConfiguration io.papermc.paper.configuration.WorldConfiguration create_paper_wc:<init>(org.spigotmc.SpigotWorldConfig spigotWC, net.minecraft.resources.Identifier worldKey);
          *     io.papermc.paper.configuration.WorldConfiguration paperWorldConfig = #create_paper_wc(spigotConfig, worldKey);
+         *   #endif
          *     com.bergerkiller.bukkit.common.internal.logic.EntityTypingHandler.initConfigurationPartRecurse(paperWorldConfig);
          *
          *     worldserver#paperConfig = paperWorldConfig;

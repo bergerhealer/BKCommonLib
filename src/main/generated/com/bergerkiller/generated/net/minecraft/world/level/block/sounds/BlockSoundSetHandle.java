@@ -1,20 +1,20 @@
-package com.bergerkiller.generated.net.minecraft.world.level.block;
+package com.bergerkiller.generated.net.minecraft.world.level.block.sounds;
 
 import com.bergerkiller.mountiplex.reflection.declarations.Template;
 import com.bergerkiller.generated.net.minecraft.sounds.SoundEventHandle;
 
 /**
- * Instance wrapper handle for type <b>net.minecraft.world.level.block.SoundType</b>.
+ * Instance wrapper handle for type <b>net.minecraft.world.level.block.sounds.BlockSoundSet</b>.
  * To access members without creating a handle type, use the static {@link #T} member.
  * New handles can be created from raw instances using {@link #createHandle(Object)}.
  */
-@Template.InstanceType("net.minecraft.world.level.block.SoundType")
-public abstract class SoundTypeHandle extends Template.Handle {
-    /** @see SoundTypeClass */
-    public static final SoundTypeClass T = Template.Class.create(SoundTypeClass.class, com.bergerkiller.bukkit.common.Common.TEMPLATE_RESOLVER);
+@Template.InstanceType("net.minecraft.world.level.block.sounds.BlockSoundSet")
+public abstract class BlockSoundSetHandle extends Template.Handle {
+    /** @see BlockSoundSetClass */
+    public static final BlockSoundSetClass T = Template.Class.create(BlockSoundSetClass.class, com.bergerkiller.bukkit.common.Common.TEMPLATE_RESOLVER);
     /* ============================================================================== */
 
-    public static SoundTypeHandle createHandle(Object handleInstance) {
+    public static BlockSoundSetHandle createHandle(Object handleInstance) {
         return T.createHandle(handleInstance);
     }
 
@@ -25,10 +25,10 @@ public abstract class SoundTypeHandle extends Template.Handle {
     public abstract SoundEventHandle getBreakSound();
     public abstract SoundEventHandle getFallSound();
     /**
-     * Stores class members for <b>net.minecraft.world.level.block.SoundType</b>.
+     * Stores class members for <b>net.minecraft.world.level.block.sounds.BlockSoundSet</b>.
      * Methods, fields, and constructors can be used without using Handle Objects.
      */
-    public static final class SoundTypeClass extends Template.Class<SoundTypeHandle> {
+    public static final class BlockSoundSetClass extends Template.Class<BlockSoundSetHandle> {
         public final Template.Method.Converted<SoundEventHandle> getStepSound = new Template.Method.Converted<SoundEventHandle>();
         public final Template.Method.Converted<SoundEventHandle> getPlaceSound = new Template.Method.Converted<SoundEventHandle>();
         public final Template.Method.Converted<SoundEventHandle> getBreakSound = new Template.Method.Converted<SoundEventHandle>();

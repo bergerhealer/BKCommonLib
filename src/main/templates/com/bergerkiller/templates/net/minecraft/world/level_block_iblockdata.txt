@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.EmptyBlockGetter;
@@ -20,7 +20,7 @@ import com.bergerkiller.bukkit.common.bases.IntVector3
 
 import com.bergerkiller.generated.net.minecraft.world.level.block.BlockHandle;
 import com.bergerkiller.generated.net.minecraft.world.level.BlockGetterHandle;
-import com.bergerkiller.generated.net.minecraft.world.level.block.SoundTypeHandle;
+import com.bergerkiller.generated.net.minecraft.world.level.block.sounds.BlockSoundSetHandle;
 import com.bergerkiller.generated.net.minecraft.world.level.block.state.BlockStateHandle;
 import com.bergerkiller.generated.net.minecraft.world.level.block.state.properties.PropertyHandle;
 import com.bergerkiller.generated.net.minecraft.world.phys.AABBHandle;
@@ -236,14 +236,27 @@ interface BlockState {
     }
 #endif
 
-#if version >= 1.18
-    public (SoundTypeHandle) SoundType getSoundType()
+#if version >= 26.4
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType() {
+        java.util.Optional key = instance.getSounds();
+        if (!key.isPresent()) {
+            return BlockSoundSet.EMPTY;
+        }
+        net.minecraft.core.RegistryAccess registry = org.bukkit.craftbukkit.CraftRegistry.getMinecraftRegistry();
+        java.util.Optional holder = registry.get((net.minecraft.resources.ResourceKey) key.get());
+        if (!holder.isPresent()) {
+            throw new IllegalStateException("Block sound set not found: " + key.get());
+        }
+        return (BlockSoundSet) ((net.minecraft.core.Holder) holder.get()).value();
+    }
+#elseif version >= 1.18
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType()
 #elseif version >= 1.16
-    public (SoundTypeHandle) SoundType getSoundType:getStepSound()
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType:getStepSound()
 #elseif version >= 1.14
-    public (SoundTypeHandle) SoundType getSoundType:r()
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType:r()
 #elseif version >= 1.9
-    public (SoundTypeHandle) SoundType getSoundType() {
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType() {
   #if version >= 1.11
         return instance.getBlock().getStepSound();
   #else
@@ -251,7 +264,7 @@ interface BlockState {
   #endif
     }
 #else
-    public (SoundTypeHandle) net.minecraft.world.level.block.SoundType getSoundType() {
+    public (BlockSoundSetHandle) BlockSoundSet getSoundType() {
         return instance.getBlock().stepSound;
     }
 #endif

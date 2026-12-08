@@ -375,7 +375,10 @@ class PortalHandler_1_14_1 extends PortalHandler implements Listener {
          * public static void storeNetherPortal(org.bukkit.block.Block startBlock) {
          *     ServerLevel world = (ServerLevel) ((org.bukkit.craftbukkit.CraftWorld) startBlock.getWorld()).getHandle();
          *     BlockPos blockposition = new BlockPos(startBlock.getX(), startBlock.getY(), startBlock.getZ());
-         * #if version >= 1.21.2
+         * #if version >= 26.4
+         *     PoiManager villageplace = world.getPoiManager();
+         *     villageplace.add(blockposition, PoiTypes.NETHER_PORTAL);
+         * #elseif version >= 1.21.2
          *     PoiManager villageplace = world.getPoiManager();
          *     java.util.Optional typeHolderOpt = BuiltInRegistries.POINT_OF_INTEREST_TYPE.get(PoiTypes.NETHER_PORTAL);
          *     if (typeHolderOpt.isPresent()) {

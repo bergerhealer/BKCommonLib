@@ -387,21 +387,21 @@ public abstract class BlockData extends BlockDataRegistry {
     /**
      * Gets the name of the sound effect played when stepping on this Block
      * 
-     * @return step sound
+     * @return step sound, or null if the block has no step sound
      */
     public abstract ResourceKey<SoundEffect> getStepSound();
 
     /**
      * Gets the name of the sound effect played when placing down this Block
      * 
-     * @return place sound
+     * @return place sound, or null if the block has no place sound
      */
     public abstract ResourceKey<SoundEffect> getPlaceSound();
 
     /**
      * Gets the name of the sound effect played when breaking this Block
      * 
-     * @return break sound
+     * @return break sound, or null if the block has no break sound
      */
     public abstract ResourceKey<SoundEffect> getBreakSound();
 

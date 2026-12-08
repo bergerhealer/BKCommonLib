@@ -355,8 +355,14 @@ public class ItemStackDeserializerMigratorBukkit extends ItemStackDeserializerMi
             return !Helper.ADDED_MC_26_3.contains(type);
         });
 
+        // From 26.3 to 26.4
+        this.register(5023, map -> {
+            Object type = map.get("type");
+            return !Helper.ADDED_MC_26_4.contains(type);
+        });
+
         // Maximum supported data version
-        this.setMaximumDataVersion(5023); // MC 26.3
+        this.setMaximumDataVersion(5136); // MC 26.4
     }
 
     public ItemStackDeserializerItemMetaMigrator getItemMetaDeserializer() {
@@ -904,6 +910,18 @@ public class ItemStackDeserializerMigratorBukkit extends ItemStackDeserializerMi
                         "MUSIC_DISC_BOUNCE", "SULFUR_SPIKE"
                 )
         );
+
+        // All material names (Material enum) added Minecraft 26.3 -> 26.4
+        public static final Set<String> ADDED_MC_26_4 = makeSet(Arrays.asList(
+                "BRITTLE_ICE", "CALCITE_PILLAR", "CALCITE_SLAB", "CALCITE_STAIRS", "CALCITE_WALL",
+                "CHISELED_PACKED_ICE", "CHISELED_SOULSHALE", "FROSTBITE_SPAWN_EGG", "ICE_BALL",
+                "ICE_CRYSTAL", "ICICLE", "MUSIC_DISC_FLURRY", "PACKED_ICE_BRICKS",
+                "PACKED_ICE_BRICK_SLAB", "PACKED_ICE_BRICK_STAIRS", "PACKED_ICE_BRICK_WALL",
+                "POLISHED_CALCITE", "POLISHED_CALCITE_BRICKS", "POLISHED_CALCITE_BRICK_SLAB",
+                "POLISHED_CALCITE_BRICK_STAIRS", "POLISHED_CALCITE_BRICK_WALL",
+                "POLISHED_CALCITE_SLAB", "POLISHED_CALCITE_STAIRS", "POLISHED_CALCITE_WALL",
+                "SNOW_BRICKS", "SNOW_BRICK_SLAB", "SNOW_BRICK_STAIRS", "SNOW_BRICK_WALL"
+        ));
 
         // All material names (Material enum) added Minecraft 26.2 -> 26.3
         public static final Set<String> ADDED_MC_26_3 = makeSet(

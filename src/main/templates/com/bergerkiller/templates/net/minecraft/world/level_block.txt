@@ -411,7 +411,11 @@ class Block {
             ItemStack item = (ItemStack) items_iter.next();
             Block.popResource((Level) world, blockposition, item);
         }
+    #if version >= 26.4
+        iblockdata.spawnAfterBreak(world, blockposition, EMPTY_ITEM, true, null);
+    #else
         iblockdata.spawnAfterBreak(world, blockposition, EMPTY_ITEM, true);
+    #endif
   #elseif version >= 1.18
         net.minecraft.world.level.block.entity.BlockEntity tileentity = isTileEntity ? world.getBlockEntity(blockposition) : null;
         LootContext$Builder loottableinfo_builder = new LootContext$Builder(world);

@@ -306,6 +306,10 @@ public class CommonBootstrap {
                 _isInitializingCommonServer = false;
             }
 
+            if (Bukkit.getServer() != null) {
+                Logging.LOGGER.log(Level.INFO, "Loading BKCommonLib on " + _commonServer.getServerDetails());
+            }
+
             // Make type and method information available for this server type
             // Templates should not be initialized during this time, bad things happen
             if (_isCompatible) {
@@ -581,6 +585,11 @@ public class CommonBootstrap {
         * the mojang <> spigot class mappings (class_mappings.dat) since Mojang Mapping wasn't in practical use.
         ****************************************************************************************************************
         */
+
+        /* ======== Mojang remapping changes for 26.4 ======== */
+        if (evaluateMCVersion("<", "26.4")) {
+            remappings.put("net.minecraft.world.level.block.sounds.BlockSoundSet", "net.minecraft.world.level.block.SoundType");
+        }
 
         /* ======== Mojang remapping changes for 26.3 ======== */
         if (evaluateMCVersion("<", "26.3")) {

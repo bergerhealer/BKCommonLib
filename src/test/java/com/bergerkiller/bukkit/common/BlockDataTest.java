@@ -8,6 +8,8 @@ import java.util.Map;
 import static com.bergerkiller.bukkit.common.internal.CommonLegacyMaterials.*;
 
 import com.bergerkiller.bukkit.common.internal.CommonBootstrap;
+import com.bergerkiller.generated.net.minecraft.world.level.block.sounds.BlockSoundSetHandle;
+import com.bergerkiller.generated.net.minecraft.world.level.block.state.BlockStateHandle;
 import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
 import org.bukkit.material.MaterialData;
@@ -22,6 +24,25 @@ import com.bergerkiller.bukkit.common.utils.MaterialUtil;
 import com.bergerkiller.bukkit.common.wrappers.BlockData;
 
 public class BlockDataTest {
+
+    @Test
+    public void testBlockSounds() throws ReflectiveOperationException {
+        if (!CommonBootstrap.evaluateMCVersion(">=", "26.4")) {
+            return;
+        }
+        BlockData stone = BlockData.fromMaterial(Material.STONE);
+        assertEquals("minecraft:block.stone.step", stone.getStepSound().getPath());
+        assertEquals("minecraft:block.stone.place", stone.getPlaceSound().getPath());
+        assertEquals("minecraft:block.stone.break", stone.getBreakSound().getPath());
+        assertEquals("minecraft:block.stone.fall",
+                BlockStateHandle.createHandle(stone.getData()).getSoundType().getFallSound().getName().toString());
+        Object empty = BlockSoundSetHandle.T.getType().getField("EMPTY").get(null);
+        BlockSoundSetHandle emptySounds = BlockSoundSetHandle.createHandle(empty);
+        assertNull(emptySounds.getStepSound());
+        assertNull(emptySounds.getPlaceSound());
+        assertNull(emptySounds.getBreakSound());
+        assertNull(emptySounds.getFallSound());
+    }
 
     @Test
     public void testMaterialData() {

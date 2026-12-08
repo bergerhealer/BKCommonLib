@@ -5,7 +5,7 @@ import com.bergerkiller.bukkit.common.bases.IntVector3;
 import com.bergerkiller.bukkit.common.collections.BlockFaceSet;
 import com.bergerkiller.generated.net.minecraft.world.level.BlockGetterHandle;
 import com.bergerkiller.generated.net.minecraft.world.level.block.BlockHandle;
-import com.bergerkiller.generated.net.minecraft.world.level.block.SoundTypeHandle;
+import com.bergerkiller.generated.net.minecraft.world.level.block.sounds.BlockSoundSetHandle;
 import com.bergerkiller.generated.net.minecraft.world.level.block.state.properties.PropertyHandle;
 import com.bergerkiller.generated.net.minecraft.world.phys.AABBHandle;
 import java.util.Collection;
@@ -31,7 +31,7 @@ public abstract class BlockStateHandle extends Template.Handle {
     public abstract BlockFaceSet getCachedOpaqueFaces();
     public abstract int getCachedOpacity();
     public abstract boolean isPowerSource();
-    public abstract SoundTypeHandle getSoundType();
+    public abstract BlockSoundSetHandle getSoundType();
     public abstract float getFriction();
     public abstract float getSpeedFactor();
     public abstract float getJumpFactor();
@@ -76,7 +76,7 @@ public abstract class BlockStateHandle extends Template.Handle {
         public final Template.Method<BlockFaceSet> getCachedOpaqueFaces = new Template.Method<BlockFaceSet>();
         public final Template.Method<Integer> getCachedOpacity = new Template.Method<Integer>();
         public final Template.Method<Boolean> isPowerSource = new Template.Method<Boolean>();
-        public final Template.Method.Converted<SoundTypeHandle> getSoundType = new Template.Method.Converted<SoundTypeHandle>();
+        public final Template.Method.Converted<BlockSoundSetHandle> getSoundType = new Template.Method.Converted<BlockSoundSetHandle>();
         public final Template.Method<Float> getFriction = new Template.Method<Float>();
         public final Template.Method<Float> getSpeedFactor = new Template.Method<Float>();
         public final Template.Method<Float> getJumpFactor = new Template.Method<Float>();

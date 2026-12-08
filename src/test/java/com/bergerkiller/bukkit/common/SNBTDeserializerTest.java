@@ -19,6 +19,11 @@ import static org.junit.Assert.assertEquals;
 public class SNBTDeserializerTest {
 
     @Test
+    public void testNativeNonCompoundSNBT() {
+        assertEquals(42, CommonTag.fromSNBT("42").getResultOrThrow(IllegalArgumentException::new).getData());
+    }
+
+    @Test
     public void testIntoCommonTag() {
         CommonTagCompound tag = (CommonTagCompound) SNBTDeserializer.parse("{array:[I;1,2,3],colors:[1,2,3],value:2s,map:{key:'value'}}", SNBTDeserializer.Factory.NBT);
         CommonTag array = tag.get("array");

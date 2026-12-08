@@ -9,6 +9,9 @@ import com.bergerkiller.generated.net.minecraft.network.protocol.game.Clientboun
 import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacketHandle;
 import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundAddEntityPacketHandle;
 import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundAddMobPacketHandle;
+import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundAddPlayerPacketHandle;
+import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundEntityPositionSyncPacketHandle;
+import com.bergerkiller.generated.net.minecraft.network.protocol.game.ClientboundMoveEntityPacketHandle;
 import org.junit.Test;
 
 import com.bergerkiller.bukkit.common.bases.IntVector3;
@@ -20,11 +23,87 @@ import com.bergerkiller.generated.net.minecraft.network.protocol.game.Clientboun
 public class PacketTest {
 
     @Test
+    public void testSteppedMovementStartImmediately() {
+        if (!CommonBootstrap.evaluateMCVersion(">=", "26.4")) {
+            return;
+        }
+        ClientboundEntityPositionSyncPacketHandle.SteppedPosition position =
+                new ClientboundEntityPositionSyncPacketHandle.SteppedPosition();
+        assertSame(position, position.startImmediately());
+        assertTrue(position.startImmediately);
+        assertSame(position, position.startImmediately(false));
+        assertFalse(position.startImmediately);
+        assertSame(position, position.startImmediately(true));
+        position.addStep(1.0, 2.0, 3.0, 2);
+        ClientboundEntityPositionSyncPacketHandle sync =
+                ClientboundEntityPositionSyncPacketHandle.createNew(42, position, 10.0f, 20.0f, true);
+        ClientboundEntityPositionSyncPacketHandle.SteppedPosition decodedPosition =
+                (ClientboundEntityPositionSyncPacketHandle.SteppedPosition) sync.getPosition();
+        assertTrue(decodedPosition.startImmediately);
+        assertEquals(2, decodedPosition.getTicks());
+        assertEquals(3.0, decodedPosition.getZ(), 0.0);
+        sync = ClientboundEntityPositionSyncPacketHandle.createNew(42, position.startImmediately(false), 10.0f, 20.0f, true);
+        assertFalse(((ClientboundEntityPositionSyncPacketHandle.SteppedPosition) sync.getPosition()).startImmediately);
+
+        ClientboundMoveEntityPacketHandle.SteppedPositionChange change =
+                new ClientboundMoveEntityPacketHandle.SteppedPositionChange();
+        assertSame(change, change.startImmediately());
+        assertTrue(change.startImmediately);
+        assertSame(change, change.startImmediately(false));
+        assertFalse(change.startImmediately);
+        assertSame(change, change.startImmediately(true));
+        change.addStep(0.25, 0.5, 0.75, 3);
+        ClientboundMoveEntityPacketHandle.PosHandle move =
+                ClientboundMoveEntityPacketHandle.PosHandle.createNew(42, change, true);
+        ClientboundMoveEntityPacketHandle.SteppedPositionChange decodedChange =
+                (ClientboundMoveEntityPacketHandle.SteppedPositionChange) move.getPositionChange();
+        assertTrue(decodedChange.startImmediately);
+        assertEquals(3, decodedChange.getTicks());
+        assertEquals(0.75, decodedChange.getDeltaZ(), 0.0);
+        move.setPositionChange(change.startImmediately(false));
+        assertFalse(((ClientboundMoveEntityPacketHandle.SteppedPositionChange) move.getPositionChange()).startImmediately);
+    }
+
+    @Test
     public void testInitialMovementVector() {
         ClientboundAddEntityPacketHandle packet = ClientboundAddEntityPacketHandle.createNew();
         assertEquals(new org.bukkit.util.Vector(), packet.getMotVector());
         packet.setMotY(0.2);
         assertEquals(new org.bukkit.util.Vector(0.0, 0.2, 0.0), packet.getMotVector());
+    }
+
+    @Test
+    public void testPlayerSpawnPacketDefaults() {
+        CommonBootstrap.initServer();
+        ClientboundAddPlayerPacketHandle player = ClientboundAddPlayerPacketHandle.createNew();
+        assertEquals(0, player.getEntityId());
+        if (CommonBootstrap.evaluateMCVersion(">=", "26.4")) {
+            assertEquals(new java.util.UUID(0L, 0L), player.getEntityUUID());
+        }
+        player.setEntityId(42);
+        player.setPosX(12.5);
+        assertEquals(42, player.getEntityId());
+        assertEquals(12.5, player.getPosX(), 0.0);
+        if (CommonBootstrap.evaluateMCVersion(">=", "1.20.2")) {
+            ClientboundAddEntityPacketHandle entity = ClientboundAddEntityPacketHandle.createHandle(player.getRaw());
+            assertEquals(org.bukkit.entity.EntityType.PLAYER, entity.getEntityType());
+            assertEquals(new org.bukkit.util.Vector(), entity.getMotVector());
+        }
+    }
+
+    @Test
+    public void testLegacySpawnPacketInitialMovementVector() {
+        ClientboundAddEntityPacketHandle entity = ClientboundAddEntityPacketHandle.createHandle(
+                PacketType.OUT_ENTITY_SPAWN.newInstance().getHandle());
+        assertEquals(new org.bukkit.util.Vector(), entity.getMotVector());
+        entity.setMotY(0.2);
+        assertEquals(new org.bukkit.util.Vector(0.0, 0.2, 0.0), entity.getMotVector());
+
+        ClientboundAddMobPacketHandle mob = ClientboundAddMobPacketHandle.createHandle(
+                PacketType.OUT_ENTITY_SPAWN_LIVING.newInstance().getHandle());
+        assertEquals(new org.bukkit.util.Vector(), mob.getMotVector());
+        mob.setMotY(0.2);
+        assertEquals(new org.bukkit.util.Vector(0.0, 0.2, 0.0), mob.getMotVector());
     }
 
     @Test

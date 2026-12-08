@@ -42,6 +42,7 @@ import com.bergerkiller.bukkit.common.utils.WorldUtil;
 import com.bergerkiller.generated.net.minecraft.core.BlockPosHandle;
 import com.bergerkiller.generated.net.minecraft.core.IdMapperHandle;
 import com.bergerkiller.generated.net.minecraft.core.MappedRegistryHandle;
+import com.bergerkiller.generated.net.minecraft.sounds.SoundEventHandle;
 import com.bergerkiller.generated.net.minecraft.resources.IdentifierHandle;
 import com.bergerkiller.generated.net.minecraft.util.CrudeIncrementalIntIdentityHashBiMapHandle;
 import com.bergerkiller.generated.net.minecraft.world.item.ItemStackHandle;
@@ -460,17 +461,20 @@ class BlockDataImpl extends BlockData {
 
     @Override
     public final ResourceKey<SoundEffect> getStepSound() {
-        return ResourceCategory.sound_effect.createKey(data.getSoundType().getStepSound().getName());
+        SoundEventHandle sound = data.getSoundType().getStepSound();
+        return sound == null ? null : ResourceCategory.sound_effect.createKey(sound.getName());
     }
 
     @Override
     public final ResourceKey<SoundEffect> getPlaceSound() {
-        return ResourceCategory.sound_effect.createKey(data.getSoundType().getPlaceSound().getName());
+        SoundEventHandle sound = data.getSoundType().getPlaceSound();
+        return sound == null ? null : ResourceCategory.sound_effect.createKey(sound.getName());
     }
 
     @Override
     public final ResourceKey<SoundEffect> getBreakSound() {
-        return ResourceCategory.sound_effect.createKey(data.getSoundType().getBreakSound().getName());
+        SoundEventHandle sound = data.getSoundType().getBreakSound();
+        return sound == null ? null : ResourceCategory.sound_effect.createKey(sound.getName());
     }
 
     @Override

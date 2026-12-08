@@ -1,5 +1,6 @@
 package com.bergerkiller.bukkit.common.conversion.type;
 
+import java.util.Optional;
 import java.util.WeakHashMap;
 
 import com.bergerkiller.bukkit.common.wrappers.Holder;
@@ -68,6 +69,12 @@ public class MC1_18_2_Conversion {
                      output="net.minecraft.world.level.dimension.DimensionType")
     public static Object fromHolderToDimensionType(Object holder) {
         return handler.getValue(holder);
+    }
+
+    @ConverterMethod(input="java.util.Optional<net.minecraft.core.Holder<net.minecraft.sounds.SoundEvent>>",
+                     output="net.minecraft.sounds.SoundEvent")
+    public static Object fromOptionalSoundEventHolder(Optional<?> holder) {
+        return holder.isPresent() ? handler.getValue(holder.get()) : null;
     }
 
     @ConverterMethod(input="net.minecraft.world.level.dimension.DimensionType",

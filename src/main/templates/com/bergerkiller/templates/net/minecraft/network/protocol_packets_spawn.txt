@@ -102,7 +102,9 @@ class ClientboundAddEntityPacket extends Packet {
 #endif
 
     public static (ClientboundAddEntityPacketHandle) ClientboundAddEntityPacket createNew() {
-#if version >= 1.20.5
+#if version >= 26.4
+        return new ClientboundAddEntityPacket(0, new java.util.UUID(0L, 0L), 0.0, 0.0, 0.0, 0.0f, 0.0f, EntityTypes.PIG, 0, Vec3.ZERO, 0.0);
+#elseif version >= 1.20.5
         #require net.minecraft.network.protocol.game.ClientboundAddEntityPacket private ClientboundAddEntityPacket createSpawnPacket:<init>(net.minecraft.network.RegistryFriendlyByteBuf serializer);
         ClientboundAddEntityPacket packet = #createSpawnPacket(com.bergerkiller.bukkit.common.internal.logic.NullPacketDataSerializer.INSTANCE);
   #if version >= 1.21.9
@@ -467,7 +469,9 @@ class ClientboundAddPlayerPacket extends Packet {
 #endif
 
     public static (ClientboundAddPlayerPacketHandle) ClientboundAddPlayerPacket createNew() {
-#if version >= 1.20.5
+#if version >= 26.4
+        return new ClientboundAddPlayerPacket(0, new java.util.UUID(0L, 0L), 0.0, 0.0, 0.0, 0.0f, 0.0f, EntityTypes.PLAYER, 0, Vec3.ZERO, 0.0);
+#elseif version >= 1.20.5
         #require net.minecraft.network.protocol.game.ClientboundAddPlayerPacket private ClientboundAddPlayerPacket createSpawnPacket:<init>(net.minecraft.network.RegistryFriendlyByteBuf serializer);
         ClientboundAddPlayerPacket packet = #createSpawnPacket(com.bergerkiller.bukkit.common.internal.logic.NullPacketDataSerializer.INSTANCE);
         #require ClientboundAddPlayerPacket private final EntityType<?> type;
@@ -627,7 +631,9 @@ class ClientboundAddMobPacket extends Packet {
 #endif
 
     public static (ClientboundAddMobPacketHandle) ClientboundAddMobPacket createNew() {
-#if version >= 1.20.5
+#if version >= 26.4
+        return new ClientboundAddMobPacket(0, new java.util.UUID(0L, 0L), 0.0, 0.0, 0.0, 0.0f, 0.0f, EntityTypes.PIG, 0, Vec3.ZERO, 0.0);
+#elseif version >= 1.20.5
         #require net.minecraft.network.protocol.game.ClientboundAddMobPacket private ClientboundAddMobPacket createSpawnPacket:<init>(net.minecraft.network.RegistryFriendlyByteBuf serializer);
         ClientboundAddMobPacket packet = #createSpawnPacket(com.bergerkiller.bukkit.common.internal.logic.NullPacketDataSerializer.INSTANCE);
   #if version >= 1.21.9

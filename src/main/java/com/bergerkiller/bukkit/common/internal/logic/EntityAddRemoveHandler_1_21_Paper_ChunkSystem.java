@@ -455,7 +455,7 @@ class EntityAddRemoveHandler_1_21_Paper_ChunkSystem extends EntityAddRemoveHandl
          *     if (newEntity != null) {
          *         final BlockPos pos = newEntity.blockPosition();
          *         final int sectionX = pos.getX() >> 4;
-         *         final int sectionY = net.minecraft.util.Mth.clamp(pos.getY() >> 4, minSection, maxSection);
+         *         final int sectionY = com.bergerkiller.bukkit.common.utils.MathUtil.clamp(pos.getY() >> 4, minSection, maxSection);
          *         final int sectionZ = pos.getZ() >> 4;
          * 
          *         // Runs just the chunk-adding logic. ID/UUID is done earlier.
@@ -485,7 +485,7 @@ class EntityAddRemoveHandler_1_21_Paper_ChunkSystem extends EntityAddRemoveHandl
          *     if (newEntity != null) {
          *         final BlockPos pos = newEntity.blockPosition();
          *         final int sectionX = pos.getX() >> 4;
-         *         final int sectionY = net.minecraft.util.Mth.clamp(pos.getY() >> 4, minSection, maxSection);
+         *         final int sectionY = com.bergerkiller.bukkit.common.utils.MathUtil.clamp(pos.getY() >> 4, minSection, maxSection);
          *         final int sectionZ = pos.getZ() >> 4;
          * 
          *         // Runs just the chunk-adding logic. ID/UUID is done earlier.

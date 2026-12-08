@@ -1,11 +1,18 @@
-package net.minecraft.world.level.block;
+package net.minecraft.world.level.block.sounds;
 
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.core.Holder;
+import java.util.Optional;
 
 import com.bergerkiller.generated.net.minecraft.sounds.SoundEventHandle;
 
-class SoundType {
-#if version >= 1.16.5
+class BlockSoundSet {
+#if version >= 26.4
+    public (SoundEventHandle) Optional<Holder<SoundEvent>> getStepSound:stepSound();
+    public (SoundEventHandle) Optional<Holder<SoundEvent>> getPlaceSound:placeSound();
+    public (SoundEventHandle) Optional<Holder<SoundEvent>> getBreakSound:breakSound();
+    public (SoundEventHandle) Optional<Holder<SoundEvent>> getFallSound:fallSound();
+#elseif version >= 1.16.5
     public (SoundEventHandle) SoundEvent getStepSound();
     public (SoundEventHandle) SoundEvent getPlaceSound();
     public (SoundEventHandle) SoundEvent getBreakSound:getFallSound();

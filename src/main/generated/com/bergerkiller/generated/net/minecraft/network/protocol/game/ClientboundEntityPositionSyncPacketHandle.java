@@ -195,13 +195,40 @@ public abstract class ClientboundEntityPositionSyncPacketHandle extends PacketHa
      */
     public static final class SteppedPosition implements Position {
         public final java.util.List<Step> steps;
+        /** Whether the client should cancel active interpolation before starting these steps (26.4+). */
+        public boolean startImmediately;
 
         public SteppedPosition() {
             this(new java.util.ArrayList<>());
         }
 
         public SteppedPosition(java.util.List<Step> steps) {
+            this(steps, false);
+        }
+
+        public SteppedPosition(java.util.List<Step> steps, boolean startImmediately) {
             this.steps = steps;
+            this.startImmediately = startImmediately;
+        }
+
+        /**
+         * Cancels active interpolation before starting these steps on Minecraft 26.4 and later.
+         *
+         * @return this, for chaining
+         */
+        public SteppedPosition startImmediately() {
+            return startImmediately(true);
+        }
+
+        /**
+         * Sets whether to cancel active interpolation before starting these steps on Minecraft 26.4 and later.
+         *
+         * @param startImmediately whether to cancel active interpolation
+         * @return this, for chaining
+         */
+        public SteppedPosition startImmediately(boolean startImmediately) {
+            this.startImmediately = startImmediately;
+            return this;
         }
 
         /**

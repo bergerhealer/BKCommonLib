@@ -244,7 +244,7 @@ class ItemStack {
     #require ItemStack public java.util.LinkedHashSet getHiddenToolTipComponents() {
         TooltipDisplay display = (TooltipDisplay) instance.get(DataComponents.TOOLTIP_DISPLAY);
         java.util.LinkedHashSet hiddenDataComponents = new java.util.LinkedHashSet();
-        if (display.hideTooltip()) {
+        if (display != null && display.hideTooltip()) {
             hiddenDataComponents.addAll(display.hiddenComponents());
         }
         return hiddenDataComponents;
@@ -253,9 +253,17 @@ class ItemStack {
     public void hideTooltip() {
         TooltipDisplay display = (TooltipDisplay) instance.get(DataComponents.TOOLTIP_DISPLAY);
         if (display == null) {
+  #if version >= 26.4
+            instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, true, new java.util.LinkedHashSet()));
+  #else
             instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, new java.util.LinkedHashSet()));
+  #endif
         } else if (!display.hideTooltip()) {
+  #if version >= 26.4
+            instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(display.splitLines(), true, display.hiddenComponents()));
+  #else
             instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(true, display.hiddenComponents()));
+  #endif
         }
     }
 
@@ -288,7 +296,12 @@ class ItemStack {
             }
         }
 
+  #if version >= 26.4
+        TooltipDisplay display = (TooltipDisplay) instance.get(DataComponents.TOOLTIP_DISPLAY);
+        instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(display == null || display.splitLines(), false, hiddenDataComponents));
+  #else
         instance.set(DataComponents.TOOLTIP_DISPLAY, new TooltipDisplay(false, hiddenDataComponents));
+  #endif
     }
 #elseif version >= 1.20.5
     public void hideTooltip() {

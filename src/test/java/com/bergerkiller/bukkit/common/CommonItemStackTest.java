@@ -23,6 +23,13 @@ import static org.junit.Assert.*;
 public class CommonItemStackTest {
 
     @Test
+    public void testHideTooltipAndAttributes() {
+        CommonItemStack item = CommonItemStack.create(MaterialUtil.getFirst("DIAMOND_SWORD", "LEGACY_DIAMOND_SWORD"), 1);
+        item.hideAllAttributes();
+        item.hideTooltip();
+    }
+
+    @Test
     public void testCraftItemIsMapItem() {
         CommonItemStack craftItem = CommonItemStack.create(CommonItemMaterials.Maps.BURIED_TREASURE, 1);
         assertTrue(craftItem.isCraftItemStack());

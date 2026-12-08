@@ -51,6 +51,11 @@ public class SpigotServer extends CraftBukkitServer {
             }
         }
 
+        // Newer Paper versions no longer include Spigot's configuration classes.
+        if (_paper) {
+            return true;
+        }
+
         // Check that the Spigot install is available
         // Method 1 (older): Spigot class in org.bukkit.craftbukkit
         try {

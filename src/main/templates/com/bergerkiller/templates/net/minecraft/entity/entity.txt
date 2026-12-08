@@ -1511,7 +1511,9 @@ class Entity {
      *     }
      * }
      */
-#if version >= 1.18
+#if version >= 26.4
+    protected void updateFalling:updateFallDistanceAndCheckFallDamage(double d0, boolean flag, (BlockData) BlockState blockData, (IntVector3) BlockPos position);
+#elseif version >= 1.18
     protected void updateFalling:checkFallDamage(double d0, boolean flag, (BlockData) BlockState blockData, (IntVector3) BlockPos position);
 #elseif version >= 1.9
     protected void updateFalling:a(double d0, boolean flag, (BlockData) BlockState blockData, (IntVector3) BlockPos position);
