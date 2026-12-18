@@ -176,7 +176,7 @@ class ServerPlayer extends net.minecraft.world.entity.player.Player {
   #if version >= 1.16
             instance#spawnDimension = null;
   #else
-            instance.spawnWorld = null;
+            instance.spawnWorld = "";
   #endif
             instance#spawnCoord = null;
             instance#spawnForced = false;
