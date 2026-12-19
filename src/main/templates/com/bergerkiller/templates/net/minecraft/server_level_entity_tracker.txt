@@ -527,13 +527,13 @@ class EntityTrackerEntryState {
 #if version >= 26.3
     private final (int) net.minecraft.world.entity.UpdateInterval updateInterval;
 #elseif version >= 1.17
-    private final int updateInterval;
+    private final (int) int updateInterval;
 #elseif version >= 1.14
-    private final int updateInterval:d;
+    private final (int) int updateInterval:d;
 #elseif version >= 1.9
-    private final int updateInterval:g;
+    private final (int) int updateInterval:g;
 #else
-    public int updateInterval:c;
+    public (int) int updateInterval:c;
 #endif
 
 #if version >= 1.21.9
