@@ -40,7 +40,7 @@ public class TemplateResolver implements ClassDeclarationResolver {
             "26.1", "26.1.1", "26.1.2",
             "26.2",
             "26.3",
-            "26.4"
+            "26.4", "26.4.1"
     };
 
     @Override

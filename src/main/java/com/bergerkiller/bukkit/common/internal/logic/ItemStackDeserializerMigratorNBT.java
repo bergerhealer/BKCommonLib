@@ -79,8 +79,11 @@ public class ItemStackDeserializerMigratorNBT extends ItemStackDeserializerMigra
         // 26.3 -> 26.4
         this.register(5023, ConverterFunction.NO_CONVERSION);
 
+        // 26.4.1 -> 26.4
+        this.register(5136, ConverterFunction.NO_CONVERSION);
+
         // Maximum supported data version
-        this.setMaximumDataVersion(5136); // MC 26.4
+        this.setMaximumDataVersion(5141); // MC 26.4.1
     }
 
     /**

@@ -361,8 +361,11 @@ public class ItemStackDeserializerMigratorBukkit extends ItemStackDeserializerMi
             return !Helper.ADDED_MC_26_4.contains(type);
         });
 
+        // From MC 26.4.1 to 26.4 (no changes)
+        this.register(5136, ConverterFunction.NO_CONVERSION);
+
         // Maximum supported data version
-        this.setMaximumDataVersion(5136); // MC 26.4
+        this.setMaximumDataVersion(5141); // MC 26.4.1
     }
 
     public ItemStackDeserializerItemMetaMigrator getItemMetaDeserializer() {
